@@ -20,6 +20,7 @@ message Backup {
   repeated BackupExtensionStore backupExtensionStores = 106;
   repeated BackupSavedSearch backupSavedSearches = 600;
   repeated BackupFeed backupFeeds = 610;
+  repeated BackupDeletedItem deletions = 11000;
 }
 
 // BackupCategory.kt
@@ -58,6 +59,14 @@ message BackupChapter {
   repeated bytes memo = 13;
   optional int32 bookmarkColor = 14;
   optional bool fillermark = 15;
+}
+
+// BackupDeletedItem.kt
+message BackupDeletedItem {
+  optional string kind = 1;
+  optional string key = 2;
+  optional int64 seq = 3;
+  optional int64 at = 4;
 }
 
 // BackupExtensionStore.kt
