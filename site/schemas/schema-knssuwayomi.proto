@@ -20,6 +20,12 @@ message Backup {
   optional BackupUserSettings userSettings = 9002;
   repeated BackupPreference backupPreferences = 104;
   repeated BackupSourcePreferences backupSourcePreferences = 105;
+  repeated BackupExtensionStore backupExtensionStores = 106;
+  repeated BackupSavedSearch backupSavedSearches = 600;
+  repeated BackupSourceCategory backupSourceCategories = 602;
+  repeated BackupFeed backupFeeds = 610;
+  repeated BackupDeletedItem deletions = 11000;
+  repeated BackupSyncItem syncItems = 11001;
 }
 
 // BackupCategory.kt
@@ -37,6 +43,8 @@ message BackupCategory {
   optional bool hierarchyKnown = 907;
   optional bool hidden = 900;
   optional int32 updateInterval = 903;
+  optional int64 dateAdded = 905;
+  optional int64 dateModified = 906;
 }
 
 // BackupChapter.kt
@@ -59,6 +67,118 @@ message BackupChapter {
 
 // BackupHistory.kt
 message BackupHistory {
+  optional int64 readDuration = 3;
+}
+
+// BackupKomikku.kt
+message BackupExtensionStore {
+  optional string badgeLabel = 3;
+  optional string contactDiscord = 6;
+  optional bool isLegacy = 7;
+  optional string extensionListUrl = 8;
+  optional string iconUrl = 9;
+}
+
+message BackupSavedSearch {
+  optional string name = 1;
+  optional string query = 2;
+  optional string filterList = 3;
+  optional int64 source = 4;
+}
+
+message BackupFeed {
+  optional int64 source = 1;
+  optional bool global = 2;
+  optional BackupSavedSearch savedSearch = 9;
+}
+
+message BackupSourceCategory {
+  optional int64 id = 1;
+  optional string name = 2;
+  optional int64 order = 3;
+  repeated int64 sourceIds = 4;
+  optional int64 version = 601;
+  optional int64 uid = 602;
+  optional int64 lastModifiedAt = 603;
+}
+
+message BackupDeletedItem {
+  optional string kind = 1;
+  optional string key = 2;
+  optional int64 seq = 3;
+  optional int64 at = 4;
+}
+
+message BackupSyncItem {
+  optional string kind = 1;
+  optional string key = 2;
+  optional int64 version = 3;
+  optional int64 modifiedAt = 4;
+  repeated bytes payload = 5;
+}
+
+message BackupMergedEntry {
+  optional bool isInfoManga = 1;
+  optional bool fetchChapterUpdates = 2;
+  optional int32 chapterSortMode = 3;
+  optional int32 chapterPriority = 4;
+  optional bool downloadChapters = 5;
+  optional string mangaUrl = 7;
+  optional int64 mangaSourceId = 8;
+}
+
+message BackupMergeSettings {
+  optional int32 chapterSortMode = 1;
+  optional string infoMangaUrl = 2;
+  optional int64 infoMangaSourceId = 3;
+}
+
+message BackupSearchMetadata {
+  optional string uploader = 1;
+  optional string extra = 2;
+  optional string indexedExtra = 3;
+  optional int32 extraVersion = 4;
+}
+
+message BackupSearchTag {
+  optional string namespace = 1;
+  optional string name = 2;
+  optional int32 type = 3;
+}
+
+message BackupSearchTitle {
+  optional string title = 1;
+  optional int32 type = 2;
+}
+
+message BackupFlatMetadata {
+  optional BackupSearchMetadata searchMetadata = 1;
+  repeated BackupSearchTag searchTags = 2;
+  repeated BackupSearchTitle searchTitles = 3;
+}
+
+message BackupRootCompat {
+  repeated BackupExtensionStore extensionStores = 106;
+  repeated BackupSavedSearch savedSearches = 600;
+  repeated BackupSourceCategory sourceCategories = 602;
+  repeated BackupFeed feeds = 610;
+  repeated BackupSyncItem syncItems = 11001;
+}
+
+message BackupMangaCompat {
+  optional int64 favoriteModifiedAt = 107;
+  optional int64 nextUpdate = 113;
+  optional int64 legacyNextUpdate = 114;
+  repeated BackupMergedEntry mergedEntries = 600;
+  optional BackupFlatMetadata flatMetadata = 601;
+  optional bool mergedMangaReferencesIncluded = 10001;
+  optional BackupMergeSettings mergeSettings = 10002;
+  required Map readDurations = 1;
+}
+
+message BackupCategoryCompat {
+  optional int64 dateAdded = 905;
+  optional int64 dateModified = 906;
 }
 
 // BackupManga.kt
@@ -86,6 +206,8 @@ message BackupManga {
   repeated bytes memo = 112;
   repeated string excludedScanlators = 108;
   optional string notes = 110;
+  repeated BackupMergedEntry mergedEntries = 600;
+  optional BackupFlatMetadata flatMetadata = 601;
   optional int32 customStatus = 602;
   optional string customThumbnailUrl = 603;
   optional string customTitle = 800;
@@ -99,6 +221,12 @@ message BackupManga {
   repeated string scanlatorRangeRules = 616;
   optional string smartScanlatorMergeOverride = 618;
   optional bool scanlatorSettingsPresent = 620;
+  optional int64 favoriteModifiedAt = 107;
+  optional int64 nextUpdate = 113;
+  optional int64 legacyNextUpdate = 114;
+  optional bool customInfoIncluded = 10000;
+  optional bool mergedMangaReferencesIncluded = 10001;
+  optional BackupMergeSettings mergeSettings = 10002;
 }
 
 // BackupPreference.kt
